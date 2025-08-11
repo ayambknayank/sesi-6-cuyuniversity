@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet">
+    <title>sesi 6 cuyuniversity</title>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a onclick="reRender()" id="restart">HOME</a>
+            <a onclick="darkmode()" id="mode">DARK</a>
+            <a onclick="warmmode()" id="mode2">WARM</a>
+            <a onclick="coolkmode()" id="mode3">COOL</a>
+        </nav>
+        <h1>SESI 6 CUYUNIVERSYTY</h1>
+        <p class="info" id="info"></p>
+    </div>
+
+    <!-- initiation function script -->
+    <script >
+        let body = document.body;
+        let info = document.getElementById("info");
+        let mode = document.getElementById("mode");
+        let restart = document.getElementById("restart");
+        
+        const darkLimit = 5;
+        let darkCounter = 0;
+
+        function darkmode(){
+            if(darkCounter >= darkLimit-1){
+                info.textContent = `jatah darkmode sudah habis`;
+                mode.style.display = "none";
+                restart.textContent = "RESTART";
+                return;
+            }
+            darkCounter++;
+            // kalau pakai alert
+            alert(`Darkmode dipakai ${darkCounter}x, tersisa ${darkLimit-darkCounter}`);
+            console.log("mode di klik sebanyak", darkCounter);
+
+            // render ke info
+            info.textContent = `Darkmode dipakai ${darkCounter}x, tersisa ${darkLimit-darkCounter}`;
+
+            body.classList.toggle("dark");
+        }
+
+        function warmmode(){
+            body.classList.toggle("warm");
+        }
+
+        function coolkmode(){
+            body.classList.toggle("cool");
+        }
+
+        function reRender(){
+            location.reload();
+        }
+    </script>
+</body>
+</html>
